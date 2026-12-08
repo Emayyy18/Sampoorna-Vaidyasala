@@ -1,0 +1,40 @@
+{
+  "info": {
+    "name": "Sampoorna Vaidyasala API v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Versioned REST API for Sampoorna Vaidyasala skin clinic, booking, patient portal, and RBAC admin console."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000/api/v1" },
+    { "key": "accessToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health & Readiness",
+      "item": [
+        { "name": "Health", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+        { "name": "Ready", "request": { "method": "GET", "url": "{{baseUrl}}/ready" } }
+      ]
+    },
+    {
+      "name": "Public Catalog",
+      "item": [
+        { "name": "List Locations", "request": { "method": "GET", "url": "{{baseUrl}}/locations" } },
+        { "name": "List Doctors", "request": { "method": "GET", "url": "{{baseUrl}}/doctors" } },
+        { "name": "List Treatments", "request": { "method": "GET", "url": "{{baseUrl}}/treatments" } },
+        { "name": "Treatment Detail", "request": { "method": "GET", "url": "{{baseUrl}}/treatments/vitiligo-repigmentation" } },
+        { "name": "Submit 15-Min Callback", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/callbacks", "body": { "mode": "raw", "raw": "{\"name\":\"Karthik\",\"phone\":\"+919840098400\",\"preferred_location_slug\":\"gudiyattam\"}" } } }
+      ]
+    },
+    {
+      "name": "Auth & Portal",
+      "item": [
+        { "name": "Request OTP", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/auth/request-otp", "body": { "mode": "raw", "raw": "{\"target\":\"+919840011223\",\"channel\":\"whatsapp\",\"purpose\":\"login\"}" } } },
+        { "name": "Password Login", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/auth/login", "body": { "mode": "raw", "raw": "{\"identifier\":\"+919840011223\",\"password\":\"\"}" } } },
+        { "name": "My Profile", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/me" } },
+        { "name": "My Medical Records", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/me/records" } },
+        { "name": "DPDP Data Export", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/me/export" } }
+      ]
+    }
+  ]
+}

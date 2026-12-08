@@ -1,0 +1,100 @@
+{
+  "common": {
+    "skipToContent": "Skip to main content",
+    "bookAppointment": "Book Appointment",
+    "requestCallback": "Request a Callback",
+    "patientLogin": "Patient Login",
+    "myCarePortal": "My Care Portal",
+    "learnMore": "Learn More",
+    "viewAll": "View All",
+    "close": "Close",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "loading": "Loading…",
+    "clinicalPlaceholderNote": "Clinical Placeholder — Consent verified before real photos",
+    "sampleBadge": "Sample Patient Story",
+    "chennai": "Gudiyattam (Pakkam)",
+    "madurai": "Online Video Care",
+    "coimbatore": "Vellore / Katpadi"
+  },
+  "nav": {
+    "home": "Home",
+    "treatments": "Treatments",
+    "doctors": "Doctors",
+    "book": "Book",
+    "about": "About",
+    "contact": "Contact",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Disclaimer",
+    "menuOpen": "Open navigation menu",
+    "menuClose": "Close navigation menu"
+  },
+  "utilityBar": {
+    "locationsLabel": "Centre:",
+    "switchToTamil": "தமிழ்",
+    "switchToEnglish": "EN"
+  },
+  "bottomCta": {
+    "prompt": "Facing White Patches, Vitiligo, or Chronic Skin Concerns? Request an expert call back",
+    "action": "Request Callback"
+  },
+  "floating": {
+    "whatsappLabel": "Chat on WhatsApp",
+    "urgentHelp": "Need urgent help? Request Callback"
+  },
+  "callbackModal": {
+    "title": "Get a Call Back in 15 Mins",
+    "subtitle": "Speak directly with our Sampoorna Vaidyasala care desk (Dr. Mohan BAMS & Vaidyar Ramesh Naidu team).",
+    "nameLabel": "Full Name",
+    "namePlaceholder": "e.g. K. Ramesh Kumar",
+    "phoneLabel": "Mobile Number",
+    "phonePlaceholder": "+91 90259 57054",
+    "locationLabel": "Preferred Consultation Mode / Centre",
+    "conditionLabel": "Skin Concern & Duration (Optional)",
+    "conditionPlaceholder": "e.g. White patches on hands for 1 year",
+    "submit": "Get Call Back in 15 Mins",
+    "submitting": "Connecting to care desk…",
+    "successTitle": "Callback Confirmed",
+    "successBody": "Our clinical care desk will call you within 15 minutes.",
+    "countdownLabel": "Estimated response window",
+    "nameError": "Please enter your name (at least 2 characters).",
+    "phoneError": "Enter a valid 10-digit Indian mobile number."
+  },
+  "cookie": {
+    "title": "Privacy & Consent Preference",
+    "description": "We use strictly necessary storage for secure appointments and language settings. Optional analytics remain disabled unless you accept.",
+    "accept": "Accept Optional Analytics",
+    "decline": "Essential Only"
+  },
+  "footer": {
+    "centresHeading": "Clinic Location & Consultation Modes",
+    "linksHeading": "Clinic & Patient Care",
+    "accreditationHeading": "Clinical Standards & Awards",
+    "viewMap": "Get Directions",
+    "rights": "All rights reserved.",
+    "connect": "Direct Helplines"
+  },
+  "errors": {
+    "notFoundCode": "404",
+    "notFoundTitle": "This page could not be located",
+    "notFoundBody": "The dermatology page or treatment guide you requested may have moved. You can return home or book a consultation directly.",
+    "backHome": "Return to Home",
+    "exploreTreatments": "Browse Treatments",
+    "serverCode": "500",
+    "serverTitle": "Unexpected clinical system interruption",
+    "serverBody": "Our team has been notified. Please retry or contact our care desk by phone or WhatsApp.",
+    "retry": "Try Again"
+  },
+  "homePreview": {
+    "eyebrow": "Traditional Ayurvedic Care Since 1992 · Pakkam, Gudiyattam, Tamil Nadu",
+    "heroTitle": "Specialized Ayurvedic Care for White Patches & Chronic Skin Diseases",
+    "heroSubtitle": "Over 34+ years of dedicated Shwitra (Vitiligo / Leucoderma) and chronic dermatology care led by Vaidyar N. Ramesh Naidu and Dr. R. Mohan, BAMS—combining Western Ghats herbal formulations, external Lepa therapy, and Pathya nutrition.",
+    "statPatientsLabel": "Patients Treated",
+    "statBenefitedLabel": "Patients Benefited",
+    "statExperienceLabel": "Years of Experience",
+    "statSuccessLabel": "Trusted Legacy",
+    "statLocationsLabel": "Open Mon–Sun",
+    "sectionTitle": "Clinically Specialized in White Patch & Skin Care",
+    "sectionLead": "Root-cause Bhrajaka Pitta & Rakta Dhatu restoration paired with individualized herbal prescriptions and Pathya diet guidance."
+  }
+}

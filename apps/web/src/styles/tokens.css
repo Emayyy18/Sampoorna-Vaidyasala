@@ -1,0 +1,42 @@
+:root {
+  /* Core Brand Palette — Sampoorna Botanical Forest Green & Sunrise Saffron */
+  --color-navy: #063D22;
+  --color-navy-90: #0B542F;
+  --color-teal: #006737;
+  --color-teal-deep: #004E2A;
+  --color-sage: #E2F0E8;
+  --color-sage-soft: #F0F7F3;
+  --color-sand: #FDF1E4;
+  --color-sand-deep: #F3D9BF;
+  --color-brass: #F28D3D;
+  --color-brass-deep: #C25E14;
+  --color-ivory: #FCFBF7;
+  --color-white: #FFFFFF;
+
+  /* Accessible Ink & Status Tokens (WCAG 2.2 AA) */
+  --color-ink: #063D22;
+  --color-ink-muted: #3B5244;
+  --color-border: rgba(6, 61, 34, 0.12);
+  --color-border-strong: rgba(6, 61, 34, 0.24);
+  --color-success: #006737;
+  --color-warning: #B85D14;
+  --color-danger: #A62B2B;
+
+  /* Fluid Type Scale */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.14vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.18vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.06rem + 0.35vw, 1.25rem);
+  --text-xl: clamp(1.375rem, 1.24rem + 0.7vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 1.48rem + 1.35vw, 2.5rem);
+  --text-3xl: clamp(2.15rem, 1.72rem + 2.1vw, 3.35rem);
+
+  /* Radii & Layered Shadows */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.375rem;
+  --radius-xl: 2rem;
+  --shadow-soft: 0 10px 30px -12px rgba(6, 61, 34, 0.08), 0 2px 6px -1px rgba(6, 61, 34, 0.04);
+  --shadow-elevated: 0 24px 50px -18px rgba(6, 61, 34, 0.14), 0 6px 16px -4px rgba(6, 61, 34, 0.06);
+  --shadow-focus: 0 0 0 3px rgba(0, 103, 55, 0.28);
+}
