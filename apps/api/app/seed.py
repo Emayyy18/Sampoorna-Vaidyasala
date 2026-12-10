@@ -72,8 +72,8 @@ async def _seed_with_session(
         email="Sampoornavaidyasalai@gmail.com",
         hours_en="Mon–Sun: 9:00 AM – 8:00 PM",
         hours_ta="திங்கள்–ஞாயிறு: காலை 9:00 – இரவு 8:00",
-        maps_url="https://maps.app.goo.gl/fEkAuwidjCWwkbdu6",
-        maps_embed_url="https://www.google.com/maps?q=Pakkam,Gudiyattam,Tamil+Nadu+632601&output=embed",
+        maps_url="https://maps.app.goo.gl/ghxVsELNq4m5whyD6?g_st=ac",
+        maps_embed_url="https://www.google.com/maps?q=Sampoorna+Vaidyasala,+Pakkam,+Gudiyattam,+Tamil+Nadu+632601&output=embed",
     )
     loc_tele = Location(
         slug="chennai-tele",
@@ -85,8 +85,8 @@ async def _seed_with_session(
         email="Sampoornavaidyasalai@gmail.com",
         hours_en="Mon–Sat: 9:00 AM – 6:00 PM (IST)",
         hours_ta="திங்கள்–சனி: காலை 9:00 – மாலை 6:00",
-        maps_url="https://maps.app.goo.gl/fEkAuwidjCWwkbdu6",
-        maps_embed_url="https://www.google.com/maps?q=Pakkam,Gudiyattam,Tamil+Nadu+632601&output=embed",
+        maps_url="https://maps.app.goo.gl/ghxVsELNq4m5whyD6?g_st=ac",
+        maps_embed_url="https://www.google.com/maps?q=Sampoorna+Vaidyasala,+Pakkam,+Gudiyattam,+Tamil+Nadu+632601&output=embed",
     )
     loc_vellore = Location(
         slug="vellore-outreach",
@@ -98,7 +98,7 @@ async def _seed_with_session(
         email="Sampoornavaidyasalai@gmail.com",
         hours_en="Mon–Sun: 9:00 AM – 8:00 PM",
         hours_ta="திங்கள்–ஞாயிறு: காலை 9:00 – இரவு 8:00",
-        maps_url="https://maps.app.goo.gl/fEkAuwidjCWwkbdu6",
+        maps_url="https://maps.app.goo.gl/ghxVsELNq4m5whyD6?g_st=ac",
         maps_embed_url="https://www.google.com/maps?q=Katpadi,Vellore,Tamil+Nadu&output=embed",
     )
     for loc in (loc_gudiyattam, loc_tele, loc_vellore):

@@ -117,8 +117,8 @@ export const CLINIC_CONFIG = {
         en: "Monday – Sunday: 9:00 AM – 8:00 PM",
         ta: "திங்கள் – ஞாயிறு: காலை 9:00 – இரவு 8:00"
       },
-      mapsUrl: "https://maps.app.goo.gl/fEkAuwidjCWwkbdu6",
-      mapsEmbedUrl: "https://www.google.com/maps?q=Pakkam,Gudiyattam,Tamil+Nadu+632601&output=embed",
+      mapsUrl: "https://maps.app.goo.gl/ghxVsELNq4m5whyD6?g_st=ac",
+      mapsEmbedUrl: "https://www.google.com/maps?q=Sampoorna+Vaidyasala,+Pakkam,+Gudiyattam,+Tamil+Nadu+632601&output=embed",
       travelNotes: {
         en: "Bus: Frequent daily buses from Gudiyattam Bus Stand to Pakkam. Train: Gudiyattam (GYM) & Katpadi Junction (KPD).",
         ta: "பேருந்து: குடியாத்தம் பேருந்து நிலையத்திலிருந்து பாக்கத்திற்கு தொடர் பேருந்துகள். ரயில்: குடியாத்தம் (GYM) & காட்பாடி சந்திப்பு (KPD)."
@@ -143,8 +143,8 @@ export const CLINIC_CONFIG = {
         en: "Monday – Saturday: 9:00 AM – 6:00 PM (IST)",
         ta: "திங்கள் – சனி: காலை 9:00 – மாலை 6:00"
       },
-      mapsUrl: "https://maps.app.goo.gl/fEkAuwidjCWwkbdu6",
-      mapsEmbedUrl: "https://www.google.com/maps?q=Pakkam,Gudiyattam,Tamil+Nadu+632601&output=embed"
+      mapsUrl: "https://maps.app.goo.gl/ghxVsELNq4m5whyD6?g_st=ac",
+      mapsEmbedUrl: "https://www.google.com/maps?q=Sampoorna+Vaidyasala,+Pakkam,+Gudiyattam,+Tamil+Nadu+632601&output=embed"
     },
     {
       slug: "vellore-outreach",
@@ -165,7 +165,7 @@ export const CLINIC_CONFIG = {
         en: "Monday – Sunday: 9:00 AM – 8:00 PM",
         ta: "திங்கள் – ஞாயிறு: காலை 9:00 – இரவு 8:00"
       },
-      mapsUrl: "https://maps.app.goo.gl/fEkAuwidjCWwkbdu6",
+      mapsUrl: "https://maps.app.goo.gl/ghxVsELNq4m5whyD6?g_st=ac",
       mapsEmbedUrl: "https://www.google.com/maps?q=Katpadi,Vellore,Tamil+Nadu&output=embed"
     }
   ] satisfies ClinicLocationConfig[],

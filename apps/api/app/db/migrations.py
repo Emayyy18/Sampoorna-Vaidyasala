@@ -20,6 +20,10 @@ MIGRATIONS = [
         "2026_12_10_003_update_clinic_gmail",
         "Update clinic location email to Sampoornavaidyasalai@gmail.com",
     ),
+    (
+        "2026_12_10_004_update_clinic_maps_url",
+        "Update clinic Google Maps link to https://maps.app.goo.gl/ghxVsELNq4m5whyD6?g_st=ac",
+    ),
 ]
 
 
@@ -35,6 +39,20 @@ async def run_migrations() -> None:
             text(
                 "UPDATE locations SET email = 'Sampoornavaidyasalai@gmail.com' "
                 "WHERE lower(email) = 'sampoornavaidyasala@gmail.com'"
+            )
+        )
+        await conn.execute(
+            text(
+                "UPDATE locations SET maps_url = 'https://maps.app.goo.gl/ghxVsELNq4m5whyD6?g_st=ac' "
+                "WHERE maps_url LIKE '%fEkAuwidjCWwkbdu6%'"
+            )
+        )
+        await conn.execute(
+            text(
+                "UPDATE locations SET maps_embed_url = "
+                "'https://www.google.com/maps?q=Sampoorna+Vaidyasala,+Pakkam,+Gudiyattam,+Tamil+Nadu+632601&output=embed' "
+                "WHERE slug IN ('gudiyattam', 'chennai-tele') "
+                "AND maps_embed_url LIKE '%q=Pakkam,Gudiyattam%'"
             )
         )
 
