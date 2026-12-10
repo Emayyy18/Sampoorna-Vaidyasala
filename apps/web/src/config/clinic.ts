@@ -54,7 +54,7 @@ export const CLINIC_CONFIG = {
     (process.env.NEXT_PUBLIC_API_URL?.startsWith("http")
       ? process.env.NEXT_PUBLIC_API_URL
       : "http://127.0.0.1:8000/api/v1"),
-  supportEmail: "sampoornavaidyasala@gmail.com",
+  supportEmail: "Sampoornavaidyasalai@gmail.com",
   supportPhone: "+91 90259 57054",
   landline: "04171-229016",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919025957054",

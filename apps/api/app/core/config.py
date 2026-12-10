@@ -72,7 +72,7 @@ class Settings(BaseSettings):
     whatsapp_cloud_token: str = ""
     whatsapp_phone_number_id: str = ""
     resend_api_key: str = ""
-    email_from: str = "sampoornavaidyasala@gmail.com"
+    email_from: str = "Sampoornavaidyasalai@gmail.com"
     staff_alert_email: str = ""
     staff_alert_phone: str = ""
 

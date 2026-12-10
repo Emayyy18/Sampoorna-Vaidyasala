@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import { Bus, Clock, ExternalLink, MapPin, Phone, Train } from "lucide-react";
+import { Bus, Clock, ExternalLink, Mail, MapPin, Phone, Train } from "lucide-react";
 import { CLINIC_CONFIG, type Locale } from "@/config/clinic";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/Button";
@@ -86,6 +86,16 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                   </span>
                 </a>
               ))}
+              <a
+                href={`mailto:${CLINIC_CONFIG.supportEmail}`}
+                className="flex items-center justify-between rounded-xl border border-[#063D22]/10 bg-[#FCFBF7] px-4 py-3 text-sm transition-colors hover:border-[#006737]"
+              >
+                <span className="text-[#3B5244]">{loc === "ta" ? "மின்னஞ்சல் (Gmail)" : "Clinic Email"}</span>
+                <span className="inline-flex items-center gap-1.5 font-semibold text-[#063D22]">
+                  <Mail className="h-3.5 w-3.5 text-[#F28D3D]" aria-hidden="true" />
+                  <span>{CLINIC_CONFIG.supportEmail}</span>
+                </span>
+              </a>
             </div>
           </div>
 

@@ -162,6 +162,13 @@ export function Footer() {
                     <span className="font-semibold text-white">{line.display}</span>
                   </a>
                 ))}
+                <a
+                  href={`mailto:${CLINIC_CONFIG.supportEmail}`}
+                  className="flex items-center justify-between rounded-lg border border-white/10 px-3 py-1.5 hover:border-[#F28D3D] hover:text-white"
+                >
+                  <span className="text-[#E2F0E8]/80">Gmail</span>
+                  <span className="font-semibold text-white">{CLINIC_CONFIG.supportEmail}</span>
+                </a>
               </div>
             </div>
           </div>
@@ -179,7 +186,14 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {CLINIC_CONFIG.name}. {t("rights")}
           </p>
-          <p>{CLINIC_CONFIG.supportEmail}</p>
+          <p>
+            <a
+              href={`mailto:${CLINIC_CONFIG.supportEmail}`}
+              className="hover:text-white underline-offset-2 hover:underline"
+            >
+              {CLINIC_CONFIG.supportEmail}
+            </a>
+          </p>
         </div>
       </div>
     </footer>

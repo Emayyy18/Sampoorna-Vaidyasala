@@ -16,6 +16,10 @@ MIGRATIONS = [
         "2026_12_07_002_remove_otp_table",
         "Drop deprecated otp_codes table for password-based authentication",
     ),
+    (
+        "2026_12_10_003_update_clinic_gmail",
+        "Update clinic location email to Sampoornavaidyasalai@gmail.com",
+    ),
 ]
 
 
@@ -27,6 +31,12 @@ async def run_migrations() -> None:
     async with sql_state.engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
         await conn.execute(text("DROP TABLE IF EXISTS otp_codes"))
+        await conn.execute(
+            text(
+                "UPDATE locations SET email = 'Sampoornavaidyasalai@gmail.com' "
+                "WHERE lower(email) = 'sampoornavaidyasala@gmail.com'"
+            )
+        )
 
     async with db_session() as db:
         for version, description in MIGRATIONS:

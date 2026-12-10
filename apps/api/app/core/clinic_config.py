@@ -10,7 +10,7 @@ def get_clinic_profile() -> dict:
         "tamil_name": "சம்பூர்ண வைத்தியசாலை",
         "subtitle": "Ayurvedic White Patch & Chronic Skin Care",
         "founded_year": 1992,
-        "support_email": "sampoornavaidyasala@gmail.com",
+        "support_email": "Sampoornavaidyasalai@gmail.com",
         "primary_phone": "+919025957054",
         "landline": "04171-229016",
         "booking_desk_phone": "+919994486669",
