@@ -15,12 +15,13 @@ All clinic form submissions (**Urgent Callbacks**, **Appointments**, **Patient R
 ---
 
 ## Setup Option 1: Google Apps Script Webhook (Fastest, No GCP Setup)
-1. Create a new Google Sheet in Google Drive (e.g. `Sampoorna Vaidyasala Forms & Data`).
+1. Sign in to Google Drive as **`Sampoornavaidyasalai@gmail.com`** and create a new Google Sheet (e.g. `Sampoorna Vaidyasala Forms & Data`).
 2. Open **Extensions → Apps Script** and paste the code from `infra/google-sheets/apps-script.gs`.
 3. Click **Deploy → New deployment → Web app** (Execute as: *Me*, Who has access: *Anyone*).
 4. Copy the Web App URL into `.env`:
    ```env
    GOOGLE_SHEETS_MODE=webhook
+   GOOGLE_SHEETS_OWNER_EMAIL=Sampoornavaidyasalai@gmail.com
    GOOGLE_SHEETS_WEBHOOK_URL=https://script.google.com/macros/s/YOUR_DEPLOY_ID/exec
    ```
 5. Sign in to `/en/admin`, open the **Google Sheets** tab, and click **Sync All Data to Google Sheets**.

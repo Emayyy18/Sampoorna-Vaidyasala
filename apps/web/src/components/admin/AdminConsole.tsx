@@ -55,6 +55,7 @@ interface AdminPatient {
 
 interface SheetsStatus {
   mode: string;
+  owner_email?: string;
   spreadsheet_configured: boolean;
   tabs: string[];
   mock_row_counts: Record<string, number>;
@@ -419,7 +420,8 @@ export function AdminConsole() {
                 Forms & Clinic Data Sheet Mirror
               </h2>
               <p className="text-xs text-[#3B5244]">
-                Every Callback Request, Booking, and Patient Registration automatically appends to Google Sheets tabs.
+                Every Callback Request, Booking, and Patient Registration automatically appends to Google Sheets tabs
+                {sheetsStatus?.owner_email ? ` (${sheetsStatus.owner_email})` : ""}.
               </p>
             </div>
             <Button variant="secondary" isLoading={syncingSheets} onClick={handleSyncSheets}>
