@@ -155,3 +155,23 @@ class LocationUpsertIn(BaseModel):
     maps_url: str
     maps_embed_url: str
     is_active: bool = True
+
+
+class PrescriptionMedicineItem(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    dosage: str = Field(min_length=1, max_length=80)
+    timing: str = Field(min_length=1, max_length=120)
+    duration: str = Field(min_length=1, max_length=60)
+
+
+class PrescriptionIssueIn(BaseModel):
+    patient_id: str = Field(min_length=1, max_length=64)
+    appointment_id: str | None = Field(default=None, max_length=64)
+    diagnosis: str = Field(min_length=2, max_length=160)
+    medicines: list[PrescriptionMedicineItem] = Field(min_length=1, max_length=20)
+    external_therapy: str | None = Field(default=None, max_length=600)
+    pathya_advice: str | None = Field(default=None, max_length=1000)
+    follow_up_date: str | None = Field(default=None, max_length=40)
+    doctor_notes: str | None = Field(default=None, max_length=1000)
+    visit_date: datetime | None = None
+    notify_patient_message: bool = True

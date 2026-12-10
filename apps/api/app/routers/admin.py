@@ -28,6 +28,7 @@ from app.models.sql import (
     DoctorSchedule,
     Location,
     MedicalRecord,
+    Message,
     Patient,
     Treatment,
     TreatmentTranslation,
@@ -39,15 +40,17 @@ from app.schemas.api import (
     CallbackStatusPatchIn,
     DoctorUpsertIn,
     LocationUpsertIn,
+    PrescriptionIssueIn,
     ScheduleCreateIn,
     TreatmentUpsertIn,
 )
-from app.security.crypto import encrypt_text, mask_phone
+from app.security.crypto import decrypt_text, encrypt_text, mask_phone
 from app.security.rbac import require_roles
 from app.security.sanitize import reject_nosql_operators, sanitize_rich_html
 from app.services.audit import write_audit_log
 from app.services.google_sheets import TAB_HEADERS, google_sheets_service
-from app.services.storage import save_encrypted_upload
+from app.services.prescription import build_prescription_pdf_bytes, format_prescription_summary
+from app.services.storage import save_encrypted_system_bytes, save_encrypted_upload
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 
@@ -445,6 +448,179 @@ async def upload_patient_record(
         db=db,
     )
     return {"record_id": rec.id, "patient_id": patient.id, "title": rec.title}
+
+
+@router.get("/prescriptions")
+async def list_issued_prescriptions(
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=20, ge=1, le=100),
+    _: User = Depends(require_roles("admin", "doctor")),
+    db: AsyncSession = Depends(get_db),
+):
+    total = await db.scalar(
+        select(func.count()).select_from(MedicalRecord).where(MedicalRecord.record_type == "prescription")
+    ) or 0
+    recs = (
+        await db.scalars(
+            select(MedicalRecord)
+            .where(MedicalRecord.record_type == "prescription")
+            .order_by(MedicalRecord.visit_date.desc(), MedicalRecord.created_at.desc())
+            .offset((page - 1) * page_size)
+            .limit(page_size)
+        )
+    ).all()
+    pts = {p.id: p for p in (await db.scalars(select(Patient))).all()}
+    users = {u.id: u for u in (await db.scalars(select(User).where(User.role == "patient"))).all()}
+    docs = {d.id: d.name_en for d in (await db.scalars(select(Doctor))).all()}
+
+    items = []
+    for r in recs:
+        p = pts.get(r.patient_id)
+        u = users.get(p.user_id) if p else None
+        items.append(
+            {
+                "id": r.id,
+                "patient_id": r.patient_id,
+                "patient_code": p.patient_code if p else "",
+                "patient_name": u.name if u else "Unknown",
+                "doctor_name": docs.get(r.doctor_id or "", "Sampoorna Physician"),
+                "title": r.title,
+                "summary": decrypt_text(r.summary_enc) or "",
+                "visit_date": r.visit_date.isoformat(),
+                "file_size_bytes": r.file_size_bytes,
+            }
+        )
+    return {"items": items, "total": total, "page": page, "page_size": page_size}
+
+
+@router.post("/prescriptions", status_code=status.HTTP_201_CREATED)
+async def issue_doctor_prescription(
+    payload: PrescriptionIssueIn,
+    request: Request,
+    staff: User = Depends(require_roles("admin", "doctor")),
+    db: AsyncSession = Depends(get_db),
+):
+    reject_nosql_operators(payload.model_dump())
+    patient = await db.scalar(select(Patient).where(Patient.id == payload.patient_id))
+    if not patient:
+        raise HTTPException(status_code=404, detail={"code": "PATIENT_NOT_FOUND", "message": "Patient not found."})
+
+    patient_user = await db.scalar(select(User).where(User.id == patient.user_id))
+    patient_name = patient_user.name if patient_user else "Patient"
+
+    appt_ref: str | None = None
+    appt_doctor_id: str | None = None
+    if payload.appointment_id:
+        appt = await db.scalar(select(Appointment).where(Appointment.id == payload.appointment_id))
+        if not appt:
+            raise HTTPException(status_code=404, detail={"code": "APPOINTMENT_NOT_FOUND", "message": "Appointment not found."})
+        if appt.patient_id != patient.id:
+            raise HTTPException(status_code=400, detail={"code": "APPOINTMENT_MISMATCH", "message": "Selected appointment does not belong to this patient."})
+        appt_ref = appt.reference_code
+        appt_doctor_id = appt.doctor_id
+
+    doctor_doc = await db.scalar(select(Doctor).where(Doctor.user_id == staff.id))
+    if not doctor_doc and appt_doctor_id:
+        doctor_doc = await db.scalar(select(Doctor).where(Doctor.id == appt_doctor_id))
+
+    settings = get_settings()
+    doctor_name = doctor_doc.name_en if doctor_doc else staff.name
+    doctor_credentials = doctor_doc.credentials if doctor_doc else "Ayurvedic Dermatology Consultant"
+    doctor_reg_no = doctor_doc.registration_no if doctor_doc else None
+    visit_dt = payload.visit_date or utc_now()
+
+    meds = [
+        {
+            "name": m.name.strip(),
+            "dosage": m.dosage.strip(),
+            "timing": m.timing.strip(),
+            "duration": m.duration.strip(),
+        }
+        for m in payload.medicines
+    ]
+    ext_therapy = payload.external_therapy.strip() if payload.external_therapy else None
+    pathya = payload.pathya_advice.strip() if payload.pathya_advice else None
+    follow_up = payload.follow_up_date.strip() if payload.follow_up_date else None
+    notes = payload.doctor_notes.strip() if payload.doctor_notes else None
+
+    pdf_bytes = build_prescription_pdf_bytes(
+        clinic_name=settings.clinic_name,
+        clinic_email=settings.email_from,
+        doctor_name=doctor_name,
+        doctor_credentials=doctor_credentials,
+        doctor_reg_no=doctor_reg_no,
+        patient_name=patient_name,
+        patient_code=patient.patient_code,
+        visit_date=visit_dt,
+        diagnosis=payload.diagnosis.strip(),
+        medicines=meds,
+        external_therapy=ext_therapy,
+        pathya_advice=pathya,
+        follow_up_date=follow_up,
+        doctor_notes=notes,
+        appointment_ref=appt_ref,
+    )
+    file_key, size_bytes, checksum = save_encrypted_system_bytes(pdf_bytes, ext=".pdf")
+    summary_text = format_prescription_summary(
+        medicines=meds,
+        external_therapy=ext_therapy,
+        pathya_advice=pathya,
+        follow_up_date=follow_up,
+    )
+
+    rec = MedicalRecord(
+        patient_id=patient.id,
+        doctor_id=doctor_doc.id if doctor_doc else None,
+        appointment_id=payload.appointment_id,
+        record_type="prescription",
+        title=payload.diagnosis.strip(),
+        summary_enc=encrypt_text(summary_text) or "",
+        file_key=file_key,
+        mime_type="application/pdf",
+        file_size_bytes=size_bytes,
+        sha256_checksum=checksum,
+        visit_date=visit_dt,
+    )
+    db.add(rec)
+
+    if payload.notify_patient_message:
+        db.add(
+            Message(
+                patient_id=patient.id,
+                sender_user_id=staff.id,
+                sender_role="doctor" if doctor_doc else staff.role,
+                doctor_id=doctor_doc.id if doctor_doc else None,
+                subject=f"New Prescription: {payload.diagnosis.strip()}"[:190],
+                body_enc=encrypt_text(
+                    f"Issued by {doctor_name}. {summary_text}"
+                    + (f" Notes: {notes}" if notes else "")
+                )
+                or "",
+            )
+        )
+
+    await db.commit()
+    await db.refresh(rec)
+    await write_audit_log(
+        "DOCTOR_PRESCRIPTION_ISSUED",
+        "medical_record",
+        rec.id,
+        actor_user_id=staff.id,
+        actor_role=staff.role,
+        request=request,
+        metadata={"patient_code": patient.patient_code, "medicine_count": len(meds)},
+        db=db,
+    )
+    return {
+        "record_id": rec.id,
+        "patient_id": patient.id,
+        "patient_code": patient.patient_code,
+        "patient_name": patient_name,
+        "doctor_name": doctor_name,
+        "title": rec.title,
+        "summary": summary_text,
+        "visit_date": rec.visit_date.isoformat(),
+    }
 
 
 @router.get("/audit-logs")
