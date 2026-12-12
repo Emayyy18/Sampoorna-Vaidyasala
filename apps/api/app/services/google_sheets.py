@@ -152,7 +152,7 @@ class GoogleSheetsService:
                 return True
 
             if mode == "webhook" and settings.google_sheets_webhook_url:
-                body_bytes = json.dumps({"action": "append", "tab": tab, "headers": TAB_HEADERS.get(tab, []), "row": row}).encode("utf-8")
+                body_bytes = json.dumps({"action": "append", "owner_email": settings.google_sheets_owner_email, "tab": tab, "headers": TAB_HEADERS.get(tab, []), "row": row}).encode("utf-8")
                 sig = (
                     hmac.new(settings.google_sheets_webhook_secret.encode("utf-8"), body_bytes, hashlib.sha256).hexdigest()
                     if settings.google_sheets_webhook_secret
@@ -206,7 +206,7 @@ class GoogleSheetsService:
                 return True
 
             if mode == "webhook" and settings.google_sheets_webhook_url:
-                body_bytes = json.dumps({"action": "replace", "tab": tab, "values": values}).encode("utf-8")
+                body_bytes = json.dumps({"action": "replace", "owner_email": settings.google_sheets_owner_email, "tab": tab, "values": values}).encode("utf-8")
                 sig = (
                     hmac.new(settings.google_sheets_webhook_secret.encode("utf-8"), body_bytes, hashlib.sha256).hexdigest()
                     if settings.google_sheets_webhook_secret
