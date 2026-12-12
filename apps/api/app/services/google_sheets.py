@@ -20,8 +20,10 @@ from app.core.logging import logger
 from app.models.sql import (
     Appointment,
     CallbackRequest,
+    Consent,
     Doctor,
     Location,
+    MedicalRecord,
     Patient,
     Treatment,
     User,
@@ -30,6 +32,21 @@ from app.models.sql import (
 IST = timezone(timedelta(hours=5, minutes=30), name="IST")
 
 TAB_HEADERS: dict[str, list[str]] = {
+    "Patients": [
+        "Patient Code",
+        "Registered IST",
+        "Patient Name",
+        "Phone",
+        "Email",
+        "Gender",
+        "Language",
+        "WhatsApp Updates",
+        "Account Status",
+        "Total Appointments",
+        "Last Appointment IST",
+        "Consulting Doctor",
+        "Latest Prescription / Record",
+    ],
     "Callbacks": ["ID", "Created IST", "Name", "Phone", "Location", "Condition Note", "Status"],
     "Appointments": [
         "Reference",
@@ -44,7 +61,6 @@ TAB_HEADERS: dict[str, list[str]] = {
         "Slot IST",
         "Status",
     ],
-    "Patients": ["Patient Code", "Created IST", "Name", "Phone", "Language"],
     "Doctors": ["Slug", "Name (EN)", "Name (TA)", "Credentials", "Reg No", "Specialty", "Experience Yrs", "Fee INR"],
     "Treatments": ["Slug", "Category", "Title (EN)", "Title (TA)", "Duration (EN)", "Featured"],
     "Locations": ["Slug", "Name (EN)", "Address (EN)", "Phone", "Hours (EN)", "Maps URL"],
@@ -270,9 +286,22 @@ class GoogleSheetsService:
                 _fmt_ist(patient.created_at),
                 user.name,
                 user.phone,
+                user.email or "",
+                patient.gender or "",
                 patient.preferred_language,
+                "Yes",
+                "Active" if user.is_active and user.deleted_at is None else "Deleted",
+                "0",
+                "",
+                "",
+                "",
             ],
         )
+
+    async def sync_patients_info_tab(self) -> int:
+        _, rows = await self.build_tab_rows("Patients")
+        await self.replace_tab("Patients", rows)
+        return len(rows)
 
     async def build_tab_rows(self, tab_key: str) -> tuple[list[str], list[list[str]]]:
         key = tab_key.lower()
@@ -319,17 +348,71 @@ class GoogleSheetsService:
                     u.id: u
                     for u in (await db.scalars(select(User).where(User.role == "patient"))).all()
                 }
-                pts = (await db.scalars(select(Patient))).all()
-                return TAB_HEADERS["Patients"], [
-                    [
-                        p.patient_code,
-                        _fmt_ist(p.created_at),
-                        users[p.user_id].name if p.user_id in users else "",
-                        users[p.user_id].phone if p.user_id in users else "",
-                        p.preferred_language,
-                    ]
-                    for p in pts
-                ]
+                pts = (
+                    await db.scalars(select(Patient).order_by(Patient.created_at.desc()))
+                ).all()
+                docs = {d.id: d.name_en for d in (await db.scalars(select(Doctor))).all()}
+                all_appts = (
+                    await db.scalars(
+                        select(Appointment)
+                        .where(Appointment.patient_id.is_not(None))
+                        .order_by(Appointment.slot_start.desc())
+                    )
+                ).all()
+                appts_by_patient: dict[str, list[Appointment]] = {}
+                for appt in all_appts:
+                    if appt.patient_id:
+                        appts_by_patient.setdefault(appt.patient_id, []).append(appt)
+
+                all_records = (
+                    await db.scalars(
+                        select(MedicalRecord).order_by(MedicalRecord.visit_date.desc(), MedicalRecord.created_at.desc())
+                    )
+                ).all()
+                latest_record_by_patient: dict[str, MedicalRecord] = {}
+                for rec in all_records:
+                    existing = latest_record_by_patient.get(rec.patient_id)
+                    if existing is None or (existing.record_type != "prescription" and rec.record_type == "prescription"):
+                        latest_record_by_patient[rec.patient_id] = rec
+
+                wa_consents = (
+                    await db.scalars(
+                        select(Consent)
+                        .where(Consent.consent_type == "whatsapp_updates", Consent.user_id.is_not(None))
+                        .order_by(Consent.recorded_at.desc())
+                    )
+                ).all()
+                wa_by_user: dict[str, bool] = {}
+                for c in wa_consents:
+                    if c.user_id and c.user_id not in wa_by_user:
+                        wa_by_user[c.user_id] = c.granted
+
+                rows: list[list[str]] = []
+                for p in pts:
+                    u = users.get(p.user_id)
+                    p_appts = appts_by_patient.get(p.id, [])
+                    latest_appt = p_appts[0] if p_appts else None
+                    latest_rec = latest_record_by_patient.get(p.id)
+                    wa_opt_in = wa_by_user.get(p.user_id, True)
+                    status_label = "Active" if (u and u.is_active and u.deleted_at is None) else "Deleted"
+                    rows.append(
+                        [
+                            p.patient_code,
+                            _fmt_ist(p.created_at),
+                            u.name if u else "",
+                            u.phone if u else "",
+                            (u.email or "") if u else "",
+                            p.gender or "",
+                            p.preferred_language,
+                            "Yes" if wa_opt_in else "No",
+                            status_label,
+                            str(len(p_appts)),
+                            _fmt_ist(latest_appt.slot_start) if latest_appt else "",
+                            docs.get(latest_appt.doctor_id, "") if latest_appt else "",
+                            f"{latest_rec.title} ({_fmt_ist(latest_rec.visit_date)})" if latest_rec else "",
+                        ]
+                    )
+                return TAB_HEADERS["Patients"], rows
             if key == "doctors":
                 docs_all = (await db.scalars(select(Doctor))).all()
                 return TAB_HEADERS["Doctors"], [

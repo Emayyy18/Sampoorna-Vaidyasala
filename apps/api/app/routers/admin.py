@@ -447,6 +447,7 @@ async def upload_patient_record(
         request=request,
         db=db,
     )
+    await google_sheets_service.sync_patients_info_tab()
     return {"record_id": rec.id, "patient_id": patient.id, "title": rec.title}
 
 
@@ -611,6 +612,7 @@ async def issue_doctor_prescription(
         metadata={"patient_code": patient.patient_code, "medicine_count": len(meds)},
         db=db,
     )
+    await google_sheets_service.sync_patients_info_tab()
     return {
         "record_id": rec.id,
         "patient_id": patient.id,

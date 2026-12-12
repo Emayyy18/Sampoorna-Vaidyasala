@@ -136,6 +136,8 @@ async def create_appointment(
         else ""
     )
     await google_sheets_service.sync_appointment(appt, doctor.name_en, location.name_en, tr_title)
+    if appt.patient_id:
+        await google_sheets_service.sync_patients_info_tab()
 
     return {
         "appointment": _serialize_appt(appt, doctor, location),
@@ -244,6 +246,8 @@ async def reschedule_appointment(
         doctor.name_en if doctor else updated.doctor_id,
         location.name_en if location else updated.location_id,
     )
+    if updated.patient_id:
+        await google_sheets_service.sync_patients_info_tab()
     return {"appointment": _serialize_appt(updated, doctor, location)}
 
 

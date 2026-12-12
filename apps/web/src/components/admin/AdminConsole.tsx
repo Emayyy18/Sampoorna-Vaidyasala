@@ -824,10 +824,12 @@ export function AdminConsole() {
           </div>
 
           <div className="grid gap-3 sm:grid-cols-3">
-            {(sheetsStatus?.tabs || ["Callbacks", "Appointments", "Patients", "Doctors", "Treatments", "Locations"]).map((tabName) => (
+            {(sheetsStatus?.tabs || ["Patients", "Callbacks", "Appointments", "Doctors", "Treatments", "Locations"]).map((tabName) => (
               <div key={tabName} className="flex items-center justify-between rounded-xl border border-[#063D22]/10 bg-[#FCFBF7] p-4">
                 <div>
-                  <p className="font-semibold text-[#063D22] text-sm">{tabName}</p>
+                  <p className="font-semibold text-[#063D22] text-sm">
+                    {tabName === "Patients" ? "Patients Info" : tabName}
+                  </p>
                   <p className="text-xs text-[#3B5244]">
                     {sheetsStatus?.mock_row_counts?.[tabName] ?? 0} synced rows
                   </p>

@@ -70,7 +70,14 @@ async def test_forms_sync_to_google_sheets_mirror(client: AsyncClient, app_ctx: 
     assert sync_res.status_code == 200
     assert sync_res.json()["counts"]["Treatments"] == 12
     assert sync_res.json()["counts"]["Doctors"] == 2
+    assert sync_res.json()["counts"]["Patients"] >= 2
 
     csv_res = await client.get("/api/v1/admin/sheets/export/callbacks", headers={"Authorization": f"Bearer {adm_tok}"})
     assert csv_res.status_code == 200
     assert "Meena Sundaram" in csv_res.text
+
+    patients_csv = await client.get("/api/v1/admin/sheets/export/patients", headers={"Authorization": f"Bearer {adm_tok}"})
+    assert patients_csv.status_code == 200
+    assert "Patient Code,Registered IST,Patient Name,Phone,Email,Gender,Language,WhatsApp Updates,Account Status,Total Appointments,Last Appointment IST,Consulting Doctor,Latest Prescription / Record" in patients_csv.text
+    assert "Anand Krishnan" in patients_csv.text
+    assert "Suresh Babu" in patients_csv.text

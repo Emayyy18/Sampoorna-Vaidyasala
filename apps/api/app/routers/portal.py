@@ -30,6 +30,7 @@ from app.security.rate_limit import get_client_ip
 from app.security.rbac import get_current_patient
 from app.services.audit import write_audit_log
 from app.services.dpdp import erase_patient_account, export_patient_data
+from app.services.google_sheets import google_sheets_service
 from app.services.storage import read_decrypted_file, save_encrypted_upload
 
 router = APIRouter(tags=["portal"])
@@ -104,6 +105,7 @@ async def update_profile(
         request=request,
         db=db,
     )
+    await google_sheets_service.sync_patients_info_tab()
     return {"message": "Profile updated successfully."}
 
 
@@ -359,4 +361,5 @@ async def dpdp_delete_account(
         request=request,
         db=db,
     )
+    await google_sheets_service.sync_patients_info_tab()
     return {"message": "Your personal account has been anonymized and deleted per DPDP rights."}

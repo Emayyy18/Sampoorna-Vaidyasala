@@ -5,9 +5,9 @@ All clinic form submissions (**Urgent Callbacks**, **Appointments**, **Patient R
 ---
 
 ## Sheet Tabs Created
-1. `Callbacks`: ID, Created IST, Name, Phone, Location, Condition Note, Status
-2. `Appointments`: Reference, Updated IST, Patient Name, Phone, Email, Doctor, Location, Treatment, Mode, Slot IST, Status
-3. `Patients`: Patient Code, Created IST, Name, Phone, Language
+1. `Patients` (**Patients Info**): Patient Code, Registered IST, Patient Name, Phone, Email, Gender, Language, WhatsApp Updates, Account Status, Total Appointments, Last Appointment IST, Consulting Doctor, Latest Prescription / Record
+2. `Callbacks`: ID, Created IST, Name, Phone, Location, Condition Note, Status
+3. `Appointments`: Reference, Updated IST, Patient Name, Phone, Email, Doctor, Location, Treatment, Mode, Slot IST, Status
 4. `Doctors`: Slug, Name (EN), Name (TA), Credentials, Reg No, Specialty, Experience Yrs, Fee INR
 5. `Treatments`: Slug, Category, Title (EN), Title (TA), Duration (EN), Featured
 6. `Locations`: Slug, Name (EN), Address (EN), Phone, Hours (EN), Maps URL
