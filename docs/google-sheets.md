@@ -33,7 +33,7 @@ All clinic form submissions (**Urgent Callbacks**, **Appointments**, **Patient R
 4. Set in `.env`:
    ```env
    GOOGLE_SHEETS_MODE=service_account
-   GOOGLE_SHEETS_SPREADSHEET_ID=your_spreadsheet_id_from_url
+   GOOGLE_SHEETS_SPREADSHEET_ID=1PxTvd-yEAiil7mb_sK_7ux0Tr6LrKdIOJ8r1aSfA0GY
    GOOGLE_SERVICE_ACCOUNT_JSON=/app/secrets/google-sa.json
    ```
 

@@ -82,7 +82,7 @@ class Settings(BaseSettings):
     # Google Sheets Forms & Data Sync (disabled | mock | service_account | webhook)
     google_sheets_mode: Literal["disabled", "mock", "service_account", "webhook"] = "mock"
     google_sheets_owner_email: str = "sampoornavaidyasalai@gmail.com"
-    google_sheets_spreadsheet_id: str = ""
+    google_sheets_spreadsheet_id: str = "1PxTvd-yEAiil7mb_sK_7ux0Tr6LrKdIOJ8r1aSfA0GY"
     google_service_account_json: str = ""
     google_sheets_webhook_url: str = ""
     google_sheets_webhook_secret: str = ""

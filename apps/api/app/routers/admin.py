@@ -650,6 +650,7 @@ async def get_sheets_status(
     return {
         "mode": settings.google_sheets_mode,
         "owner_email": settings.google_sheets_owner_email,
+        "spreadsheet_id": settings.google_sheets_spreadsheet_id,
         "spreadsheet_configured": bool(settings.google_sheets_spreadsheet_id or settings.google_sheets_webhook_url),
         "tabs": list(TAB_HEADERS.keys()),
         "mock_row_counts": {k: len(v) for k, v in google_sheets_service.mock_tabs.items()},

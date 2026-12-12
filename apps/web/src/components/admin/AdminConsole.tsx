@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { ClipboardPlus, Download, LogOut, Plus, RefreshCw, ShieldCheck, Table2, Trash2, Upload } from "lucide-react";
+import { ClipboardPlus, Download, ExternalLink, LogOut, Plus, RefreshCw, ShieldCheck, Table2, Trash2, Upload } from "lucide-react";
 import { apiFetch, getAccessToken, resolveApiBase, setAccessToken } from "@/lib/api-client";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/Button";
@@ -75,6 +75,7 @@ interface AdminPatient {
 interface SheetsStatus {
   mode: string;
   owner_email?: string;
+  spreadsheet_id?: string;
   spreadsheet_configured: boolean;
   tabs: string[];
   mock_row_counts: Record<string, number>;
@@ -802,10 +803,24 @@ export function AdminConsole() {
                 {sheetsStatus?.owner_email ? ` (${sheetsStatus.owner_email})` : ""}.
               </p>
             </div>
-            <Button variant="secondary" isLoading={syncingSheets} onClick={handleSyncSheets}>
-              <RefreshCw className="h-4 w-4" aria-hidden="true" />
-              <span>Sync All Data to Google Sheets</span>
-            </Button>
+            <div className="flex flex-wrap items-center gap-2">
+              {sheetsStatus?.spreadsheet_id && (
+                <a
+                  href={`https://docs.google.com/spreadsheets/d/${sheetsStatus.spreadsheet_id}/edit`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Button variant="outline" size="sm">
+                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                    <span>Open Sheet</span>
+                  </Button>
+                </a>
+              )}
+              <Button variant="secondary" isLoading={syncingSheets} onClick={handleSyncSheets}>
+                <RefreshCw className="h-4 w-4" aria-hidden="true" />
+                <span>Sync All Data to Google Sheets</span>
+              </Button>
+            </div>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-3">
