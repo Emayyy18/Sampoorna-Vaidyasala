@@ -84,9 +84,14 @@ async def register_patient(
     await db.flush()
 
     count = await db.scalar(select(func.count()).select_from(Patient)) or 0
+    seq = 1001 + count
+    patient_code = f"SV-{seq}"
+    while await db.scalar(select(Patient.id).where(Patient.patient_code == patient_code)):
+        seq += 1
+        patient_code = f"SV-{seq}"
     patient = Patient(
         user_id=user.id,
-        patient_code=f"SV-{1001 + count}",
+        patient_code=patient_code,
         preferred_language=payload.preferred_language,
     )
     db.add(patient)

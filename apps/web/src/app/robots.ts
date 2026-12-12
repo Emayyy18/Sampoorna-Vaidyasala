@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next";
 import { CLINIC_CONFIG } from "@/config/clinic";
 
+export const dynamic = "force-dynamic";
+
 export default function robots(): MetadataRoute.Robots {
-  const base = CLINIC_CONFIG.siteUrl.replace(/\/$/, "");
+  const base = (process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || CLINIC_CONFIG.siteUrl).replace(/\/$/, "");
   return {
     rules: [
       {

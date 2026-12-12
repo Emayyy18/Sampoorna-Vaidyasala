@@ -6,7 +6,11 @@
    ```powershell
    docker compose -f infra/docker-compose.yml up -d --build
    ```
-3. Verify status:
+3. On a **fresh production database**, seed initial locations, doctors, schedules, 12 treatments, and staff accounts once (set `SEED_ADMIN_PASSWORD`, `SEED_DOCTOR_PASSWORD`, `SEED_RECEP_PASSWORD`, `SEED_PATIENT_PASSWORD` in `.env` beforehand):
+   ```powershell
+   docker compose -f infra/docker-compose.yml exec api python -m app.seed
+   ```
+4. Verify status:
    ```powershell
    docker compose -f infra/docker-compose.yml ps
    Invoke-WebRequest http://localhost:8000/api/v1/ready -UseBasicParsing

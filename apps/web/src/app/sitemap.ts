@@ -2,8 +2,10 @@ import type { MetadataRoute } from "next";
 import { CLINIC_CONFIG } from "@/config/clinic";
 import { FALLBACK_TREATMENTS } from "@/lib/clinic-data";
 
+export const dynamic = "force-dynamic";
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = CLINIC_CONFIG.siteUrl.replace(/\/$/, "");
+  const base = (process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || CLINIC_CONFIG.siteUrl).replace(/\/$/, "");
   const staticPaths = ["", "/treatments", "/doctors", "/book", "/about", "/contact", "/privacy", "/terms"];
   const entries: MetadataRoute.Sitemap = [];
 

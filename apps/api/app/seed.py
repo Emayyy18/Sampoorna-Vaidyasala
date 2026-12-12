@@ -639,3 +639,21 @@ async def _seed_with_session(
             print(f"  {k}: {v}")
     logger.info("database_seeded_successfully", locations=3, doctors=len(doctors_data), treatments=len(treatment_specs))
     return creds
+
+
+async def _cli_bootstrap() -> None:
+    from app.core.database import close_db, init_db
+    from app.db.migrations import run_migrations
+
+    await init_db()
+    try:
+        await run_migrations()
+        await seed_database(print_credentials=True)
+    finally:
+        await close_db()
+
+
+if __name__ == "__main__":
+    import asyncio
+
+    asyncio.run(_cli_bootstrap())

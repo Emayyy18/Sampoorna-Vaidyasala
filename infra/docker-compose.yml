@@ -61,12 +61,20 @@ services:
     build:
       context: ../apps/web
       dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_CLINIC_NAME: "Sampoorna Vaidyasala"
+        NEXT_PUBLIC_SITE_URL: "${NEXT_PUBLIC_SITE_URL:-https://localhost}"
+        NEXT_PUBLIC_API_URL: "${NEXT_PUBLIC_API_URL:-/api/v1}"
+        NEXT_PUBLIC_WHATSAPP_NUMBER: "${NEXT_PUBLIC_WHATSAPP_NUMBER:-919025957054}"
+        NEXT_PUBLIC_CAPTCHA_PROVIDER: "${NEXT_PUBLIC_CAPTCHA_PROVIDER:-none}"
+        NEXT_PUBLIC_CAPTCHA_SITE_KEY: "${NEXT_PUBLIC_CAPTCHA_SITE_KEY:-}"
     restart: unless-stopped
     depends_on:
       - api
     environment:
       NEXT_PUBLIC_CLINIC_NAME: "Sampoorna Vaidyasala"
       NEXT_PUBLIC_SITE_URL: "${NEXT_PUBLIC_SITE_URL:-https://localhost}"
+      SITE_URL: "${NEXT_PUBLIC_SITE_URL:-https://localhost}"
       NEXT_PUBLIC_API_URL: "${NEXT_PUBLIC_API_URL:-/api/v1}"
       INTERNAL_API_URL: "http://api:8000/api/v1"
       NEXT_PUBLIC_WHATSAPP_NUMBER: "919025957054"
